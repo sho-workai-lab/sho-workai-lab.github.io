@@ -1,0 +1,21 @@
+const apps=[
+ {id:2,title:"図面から製品仕様を確認",name:"SpecLens",cat:"資料確認",text:"図面の型番をタップするか、カーソルを合わせると仕様を表示。電圧や寸法を選ぶと、仕様書の該当箇所まで移動します。",tags:"PDF 設計図 型式",pic:"spec.svg",repo:"sho-workai/speclens",post:"2138131878263873879",url:"https://sho-workai.github.io/speclens/",devices:"スマホ・PC"},
+ {id:1,title:"PC貸出の申請と進捗管理",name:"DeskFlow",cat:"申請・承認",text:"貸出申請から上長の承認、PCの準備、引き渡しまでをひとつの画面で確認。サンプル入力で各担当者の操作も試せます。",tags:"パソコン 貸し出し レンタル",pic:"desk.svg",repo:"sho-workai/deskflow",post:"2137808676631216406",url:"https://sho-workai.github.io/deskflow/",devices:"スマホ・PC"}
+]
+const $=s=>document.querySelector(s),norm=s=>s.normalize("NFKC").toLowerCase().trim()
+let cat="すべて"
+function render(){
+ const rows=apps.filter(a=>(cat==="すべて"||a.cat===cat)&&norm([a.title,a.name,a.cat,a.text,a.tags,"#"+String(a.id).padStart(3,"0")].join(" ")).includes(norm($("#q").value))).sort((a,b)=>(a.id-b.id)*Number($("#order").value))
+ $("#list").replaceChildren();$("#empty").hidden=!!rows.length
+ for(const b of $("#tabs").children)b.setAttribute("aria-pressed",b.dataset.cat===cat)
+ for(const a of rows){
+ const card=document.createElement("article")
+ card.innerHTML=(a.pic?'<img alt="" src="'+a.pic+'">':'<div class="fallback">'+a.name+'</div>')+'<div class="body"><div class="meta"><b>#'+String(a.id).padStart(3,"0")+'</b> '+a.name+'<span>'+a.devices+'</span></div><h2>'+a.title+'</h2><p>'+a.text+'</p><div class="actions"><a class="btn" href="'+a.url+'">アプリを試す ↗</a><a href="https://x.com/sho_workai/status/'+a.post+'">Xで動画を見る</a><a href="https://github.com/'+a.repo+'">コード ↗</a></div></div>'
+ $("#list").append(card)
+ }
+}
+for(const c of ["すべて",...new Set(apps.map(a=>a.cat))]){
+ const b=document.createElement("button");b.textContent=c+" "+apps.filter(a=>c==="すべて"||a.cat===c).length;b.dataset.cat=c;b.onclick=()=>{cat=c;render()};$("#tabs").append(b)
+}
+$("#clear").onclick=()=>{cat="すべて";$("#q").value="";render()}
+$("#q").oninput=$("#order").onchange=render;render()

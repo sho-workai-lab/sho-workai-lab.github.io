@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 248" font-family="system-ui,sans-serif" fill="#17344e">
+<defs><pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r="1" fill="#087c76" opacity=".15"/></pattern></defs>
+<rect width="600" height="248" fill="#caeee8"/><rect width="600" height="248" fill="url(#dots)"/>
+<rect x="60" y="32" width="480" height="240" fill="#17344e" opacity=".09" rx="14"/>
+<rect x="65" y="27" width="470" height="232" fill="white" rx="12"/>
+<path d="M65 65V39Q65 27 77 27H523Q535 27 535 39V65Z" fill="#17344e"/>
+<g fill="#fff"><text x="86" y="52" font-weight="700" font-size="17">SpecLens</text><circle cx="485" cy="46" r="4"/><circle cx="500" cy="46" r="4"/><circle cx="515" cy="46" r="4"/></g>
+<g stroke="#34546a" stroke-width="3" fill="#e6f1f5"><path d="M95 127h107v69H95zM112 211h72m-35-15v15M215 125h32v86h-32z"/><path d="M103 135h91v50h-91z" fill="white"/><path d="M221 137h20m-20 7h20m-20 45h20m-20 6h20M248 170H510" stroke="#087c76"/></g>
+<rect x="93" y="80" width="103" height="33" rx="4" fill="#ffe477"/><text x="102" y="104" font-weight="bold" font-size="21">ABC-111</text><path d="M182 98l6 35 7-10 9 15 7-5-10-14 12-1Z" stroke="white" stroke-width="2"/>
+<path d="M309 84h242v152H309V132l-17-12 17-10z" opacity=".14"/><path d="M305 78h242v152H305V126l-17-12 17-10z" fill="white" stroke="#087c76" stroke-width="2"/>
+<text x="322" y="108" font-size="19" font-weight="bold">ABC-111</text><path d="M321 119h207" stroke="#d1dfe9"/>
+<g font-size="16"><text x="323" y="146">入力電圧</text><text x="323" y="178">消費電力</text><text x="323" y="210">メモリ</text></g><g text-anchor="end" font-weight="bold" font-size="17" fill="#087c76"><text x="527" y="146">DC 24 V</text><text x="527" y="178">45 W</text><text x="527" y="210">16 GB</text></g>
+</svg>
