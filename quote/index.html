@@ -1,0 +1,565 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline';style-src 'unsafe-inline';base-uri 'none';form-action 'none'">
+<title>見積承認・見積書作成｜みらい商事</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f1f5f9;color:#18314a;font:14px/1.6 system-ui,"Hiragino Sans",sans-serif;font-variant-numeric:tabular-nums;--line:#dae3eb;--green:#00796f;--muted:#536b82}
+header{background:#122d46;color:white}.bar,main{max-width:1180px;margin:auto;padding:0 26px}.bar,.flex,.actions,.brand,.cust,summary{display:flex;align-items:center;gap:12px}.bar{height:62px}.brand{font-size:17px;font-weight:700}.brand svg{width:28px;height:28px;color:#62debf}.push{margin-left:auto}.demo{border:1px solid #577086;font-size:12px;padding:2px 10px;border-radius:5px}.bar small{color:#c4d5e2}main{margin:26px auto 48px}.sheet{background:white;border:1px solid var(--line);border-radius:16px;box-shadow:0 5px 18px #192c4410;padding:32px 36px}.top{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;gap:12px}h1{font-size:31px;text-align:center;letter-spacing:.3em;margin:0;padding-left:.3em}small,.label{font-size:12px;color:var(--muted)}.num{font-weight:650;color:var(--muted);letter-spacing:1px}.badge{justify-self:end;display:flex;align-items:center;gap:10px;border-radius:10px;padding:10px 18px;font-size:16px;font-weight:750;background:#e3f7f0;color:#00695b}.badge:before{content:'✓';background:currentColor;color:white;background:#008773;border-radius:50%;text-align:center;width:22px;line-height:22px}.badge.warn,.warn{background:#fff3dd;color:#984807}.badge.warn:before{content:'!';background:#c4680b}.customer{display:flex;align-items:end;justify-content:space-between;margin:24px 0 26px;gap:14px}.cust{margin-top:6px;gap:10px}.tag{border-radius:5px;padding:4px 9px;font-size:12px;background:#ebf2ff;color:#315f9e;white-space:nowrap}.total{text-align:right}.big{font-size:29px;font-weight:730;line-height:1.3}select,input,button,textarea{font:inherit;color:inherit;background:white;border:1px solid #c9d6e1;border-radius:7px;min-width:0;padding:9px 10px}select,button,summary{cursor:pointer}select:focus,input:focus,textarea:focus,button:focus-visible{outline:2px solid #16a998;outline-offset:1px}button{font-weight:650}button:hover{background:#edf7f6}.cust select{width:285px;font-size:16px;font-weight:650}.grid{display:grid;grid-template-columns:28px minmax(180px,1fr) 11% 9% 10% 11% 12% 9% 54px;align-items:center;text-align:right;gap:10px;padding:14px 12px;border-bottom:1px solid var(--line)}.grid>*:first-child{text-align:center;color:var(--muted)}.grid>*:nth-child(2){text-align:left}.head{background:#eef3f8;font-size:12px;color:#456079;border-radius:8px 8px 0 0;font-weight:bold;padding:11px 12px}.grid input{width:100%;text-align:right;padding:9px 5px}.grid select{width:100%}.grid label{min-width:0}.pct{display:flex;align-items:center;gap:3px}.bad{color:#ab4900;font-weight:bold}.x{border:none;color:#698096;padding:6px;line-height:22px;font-size:20px}.ghost{color:#007469;border:none;background:transparent;padding:9px 4px}.lower{display:grid;grid-template-columns:1.35fr 1fr;gap:42px;margin-top:14px}.panel{border-radius:10px;background:#f1f9f7;padding:17px 20px}.panel.warn{background:#fff6e8}.panel b{font-size:15px}.panel ul{margin:7px 0;padding-left:20px}textarea{width:100%;resize:vertical;margin-top:6px}.amounts div{display:flex;justify-content:space-between;padding:5px 0}.amounts .sum{font-size:18px;border-top:1px solid var(--line);margin-top:6px;padding-top:10px}.amounts .profit{font-size:13px;color:var(--green)}summary{display:list-item;color:#49637a;font-weight:650}details{margin-top:14px;font-size:13px}details p{max-width:520px;margin:6px 0;color:var(--muted)}.actions{margin-top:18px}.primary{color:white;background:var(--green);border-color:var(--green);padding:12px 22px}.primary:hover{background:#005f56}button:disabled{opacity:.5;cursor:default}.actions small{margin-right:auto}.m{display:none}#paper{display:none}dialog{max-width:min(450px,94vw);border:0;border-radius:12px;padding:25px;color:inherit}dialog::backdrop{background:#10284180}dialog p{white-space:pre-wrap;overflow-wrap:anywhere}dialog h2{margin:0}
+@media(max-width:990px){.sheet{padding:20px}.grid{gap:6px;font-size:13px;padding:12px 4px;grid-template-columns:22px minmax(165px,1fr) 10% 9% 10% 10% 11% 8% 48px}.lower{gap:18px}}
+@media(max-width:820px){.bar,main{padding:0 12px}.bar{height:52px}.bar small,.head{display:none}main{margin:12px auto 30px}.sheet{padding:16px}.top{grid-template-columns:1fr auto}.num{display:none}h1{font-size:22px;text-align:left;padding:0}.badge{font-size:13px;padding:7px 10px}.customer,.lower{display:block}.customer{margin:15px 0}.cust select{flex:1;width:100px;font-size:14px}.total{display:flex;justify-content:space-between;align-items:center;margin-top:14px}.big{font-size:23px}.item{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;border:1px solid var(--line);border-radius:10px;padding:12px;margin:10px 0;position:relative}.item .index{position:absolute;top:18px;left:12px}.item .prod{grid-column:1/-1;margin:0 28px 4px 20px}.item .x{position:absolute;top:14px;right:6px}.m{display:block;font-size:11px;color:var(--muted);margin-bottom:2px}.item input,.item select{font-size:16px}.item select{padding:8px 5px}.item .price{padding:9px 0}.item .pct .m{display:none}.amounts{margin-top:16px}.actions{flex-wrap:wrap;gap:8px}.actions small{width:100%}.actions button{flex:auto;font-size:13px;padding:12px 7px}.panel{padding:14px}.brand{font-size:15px}}
+@media print{body{background:white;font-size:11pt;color:black}body>*{display:none!important}#paper{display:block!important;padding:8mm}#paper h1{text-align:center;margin-bottom:30px}table{border-collapse:collapse;width:100%;font-size:10pt}th,td{border:1px solid #adb5bb;padding:8px;text-align:right}td:first-child,th:first-child{text-align:left}tr{break-inside:avoid}#paper p{text-align:right}#paper section{border-bottom:2px solid #222;font-size:15pt;margin:24px 0;padding:8px 0}}
+.finder{display:flex;align-items:center;justify-content:space-between;text-align:left;gap:8px;padding:9px 11px;min-width:0}.finder span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.finder svg{width:17px;height:17px;flex:none;stroke:var(--green);fill:none;stroke-width:2;stroke-linecap:round}
+#client{width:285px;font-size:16px}#create{font-size:13px;white-space:nowrap}.x{font-size:13px;color:#aa4140;white-space:nowrap;padding:6px 4px}.x:hover{background:#fff2ef}.x:disabled{color:#718398}.tag.new{background:#fff3dc;color:#a44e04}
+#picker{width:570px;max-width:95vw;max-height:93dvh;padding:0;border-radius:15px}#picker[open]{display:flex;flex-direction:column}.picktop{padding:20px 22px 12px;border-bottom:1px solid var(--line)}#picker h2{font-size:19px}.picktop input{width:100%;font-size:16px;margin:12px 0 6px}#choices{overflow:auto;min-height:60px;padding:0 14px}#choices button{width:100%;border:none;border-bottom:1px solid #e7edf2;display:flex;align-items:center;gap:12px;text-align:left;padding:12px 9px;border-radius:0}#choices small{font-weight:500;white-space:nowrap}#choices b{font-size:14px;margin-left:auto;color:var(--green)}#choices p{padding:0 10px;color:var(--muted)}.pickfoot{padding:12px 20px;border-top:1px solid var(--line);justify-content:space-between}#picker button{font-size:14px}#createNew{margin-left:auto}.pickfoot[hidden],button[hidden]{display:none}#confirmText{overflow-wrap:anywhere}
+@media(max-width:990px){.grid{grid-template-columns:22px minmax(130px,1fr) 10% 9% 10% 10% 11% 8% 48px}.finder{padding:9px 6px}.cust{gap:6px}#client{width:230px}}
+@media(max-width:820px){.item{grid-template-columns:repeat(3,minmax(0,1fr))}.item .prod{margin-right:44px;font-size:14px}.item .x{right:8px}.item .index{top:22px}.cust{flex-wrap:wrap}#client{width:120px;flex:auto;font-size:14px}#create{padding:6px 2px}.picktop{padding:14px}#choices button{gap:7px;padding:10px 3px}#choices small{font-size:11px}#choices b{font-size:12px}.pickfoot{padding:10px}.cust b{font-size:13px}.tag{padding:3px 6px}}
+@media(max-width:420px){#create{flex-basis:100%;text-align:left}.item b,.item .price{overflow-wrap:anywhere}}
+#deleteDialog{width:410px}#deleteDialog h2{font-size:19px}#deleteDialog .actions{justify-content:flex-end}#deleteConfirm{background:#aa3737;color:white;border-color:#aa3737}#deleteConfirm:hover{background:#902626}
+[hidden]{display:none!important}
+.bar nav{display:flex;align-self:stretch;margin-left:28px;gap:12px}
+.bar nav button{color:#bdcfdf;border:0;border-bottom:3px solid transparent;background:transparent;border-radius:0;font-weight:600;padding:4px 16px 0}
+.bar nav .active,.bar nav button:hover{background:#203d57;color:white;border-bottom-color:#5cdbbf}
+nav i,.tabs i{font-style:normal;font-size:12px;padding:1px 7px;border-radius:30px;background:#e6edf4;margin-left:7px;display:inline-block}
+nav i{background:#80e8d2;color:#103b44}
+#inbox{margin-top:32px}h2,h3,p{margin:0}#inbox h1{font-size:26px;text-align:left;letter-spacing:.02em;padding:0}
+.titlebar,.listinfo,.spread,.lineinfo,.modes,.control,.tools{display:flex;align-items:center;gap:12px}
+.titlebar{justify-content:space-between;flex-wrap:wrap}
+#lookup{font-size:14px;width:255px;max-width:100%;padding-left:34px}
+.searchIcon{position:relative}.searchIcon svg{position:absolute;top:11px;left:10px;width:18px;color:#5d7991}
+.tabs{display:flex;border-bottom:1px solid #cfdce7;gap:14px;margin:21px 0 18px}
+.tabs button{border:0;border-bottom:3px solid transparent;background:none;color:#556b80;border-radius:0;padding:12px 16px;font-size:15px}
+.tabs button:hover{background:#e9eff4}
+.tabs .active{color:#007269;border-bottom-color:#00837b}
+.tabs i{background:#e1e8ef;color:#405772}.tabs .active i{background:#00796f;color:white}
+.listinfo{justify-content:space-between;color:#526a7f;font-size:13px;margin-bottom:12px}
+.listinfo select{border:0;background:transparent;padding:4px;font-size:13px}
+.case{background:white;border:1px solid #d8e2ec;box-shadow:0 2px 5px #172e4305;border-radius:13px;margin-bottom:13px;overflow:hidden;scroll-margin:12px}
+.case.expanded{border-color:#54a99f;box-shadow:0 4px 18px #0052450c}
+.casehead{width:100%;padding:18px 22px;display:grid;grid-template-columns: minmax(215px,1.45fr) minmax(128px,.78fr) minmax(110px,.65fr) minmax(200px,1.24fr) minmax(94px,.6fr) 22px;align-items:center;text-align:left;border:none;gap:18px;font-weight:400}
+.casehead:hover{background:#f9fcfd}.expanded .casehead{background:#f6fbfb}.casehead:focus-visible{outline-offset:-3px}
+.casehead>span,.casehead>div,.lineinfo>div,.details>*{min-width:0}.casehead small,.lineinfo small{display:block;margin-bottom:4px}
+.co{font-size:17px;line-height:1.45;overflow-wrap:anywhere}.number{letter-spacing:.03em}.again,.flag,.past,.soon,.late,.normal,.done{font-size:12px;padding:3px 8px;border-radius:5px;display:inline-block;font-weight:650}
+.again{color:#5f48a4;background:#edeaff;margin-left:5px}.flag{color:#365b80;background:#eaf1fa;margin:2px 4px 2px 0}.past,.late{color:#b12532;background:#ffeaeb}.soon{color:#a84b00;background:#fff0d9}.normal{color:#455d76;background:#eff3f7}.done{background:#ddf4f0;color:#07665f}
+.casehead .amt{font-size:18px}.casehead .pctv{font-size:16px}.chev{transition:transform .18s;color:#526d87}.expanded .chev{transform:rotate(180deg)}
+.casebody{border-top:1px solid var(--line);padding:22px}
+.lineinfo{justify-content:space-between;flex-wrap:wrap}
+.lineinfo b{font-size:14px}
+.details{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.detailbox{background:#f1f5f9;padding:13px 16px;border-radius:9px;overflow-wrap:anywhere}
+.detailbox h3{font-size:13px;color:#395772;margin-bottom:4px}.detailbox p{white-space:pre-line}.changes{background:#f4f1fd;margin-bottom:14px}.changes h3{color:#5b4599}
+.backnote{background:#fff3df;margin:12px 0}.backnote h3{color:#974c11}
+.parts{border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.part{display:grid;grid-template-columns:minmax(155px,2fr) 0.6fr 0.8fr 1fr 1fr 0.8fr;gap:12px;padding:12px;text-align:right}
+.part>*:first-child{text-align:left}.part+.part{border-top:1px solid #e5ebf1}
+.parthead{background:#f4f7fa;font-size:12px;color:var(--muted)}
+.part small{display:none}
+.control{justify-content:flex-end;flex-wrap:wrap;margin-top:16px}
+.control .primary{min-width:120px}.retbtn{color:#a4422b;border-color:#dcb1a7}
+#when{margin-bottom:17px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#when label{font-size:13px;color:#526a7f}.editnote{margin:12px 0}
+#dialog{width:450px;max-height:90dvh;overflow:auto}#dialog .actions{justify-content:flex-end}
+#dialog textarea{min-height:90px}#promptText{white-space:pre-line;margin:16px 0;overflow-wrap:anywhere}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);width:max-content;max-width:94vw;border-radius:10px;background:#152f48;color:white;padding:11px 20px;box-shadow:0 4px 12px #17334628;pointer-events:none;z-index:4}
+#blank{text-align:center;padding:50px 10px;background:white;border:1px dashed #ccdae6;border-radius:12px;color:var(--muted)}
+#foot{font-size:12px;margin:18px 0;color:var(--muted)}
+#editor .actions{flex-wrap:wrap}#editor .actions small{flex:1;min-width:150px}
+@media(max-width:1030px){
+.casehead{gap:12px;grid-template-columns:1.3fr 1fr .65fr 1.1fr .75fr 20px;padding:15px}
+.casehead .amt,.co{font-size:15px}.bar nav{margin-left:14px;gap:3px}.bar nav button{padding:4px 12px 0}
+}
+@media(max-width:820px){
+.bar{height:auto;flex-wrap:wrap;gap:0}.brand{height:47px}.bar nav{order:3;width:100%;height:46px;margin:0;gap:0}.bar nav button{flex:1;font-size:13px;white-space:nowrap;padding:3px 0 0}
+#inbox{margin:18px auto}#inbox h1{font-size:22px}.titlebar{gap:12px}.searchIcon{flex:1;min-width:130px;max-width:245px}#lookup{font-size:16px;width:100%;padding-right:4px}.tabs{gap:0;margin:14px 0 9px}.tabs button{padding:10px 1px;flex:1;font-size:13px;white-space:nowrap}.tabs i{margin-left:3px;font-size:11px;padding:0 5px}
+.tabs.five button{font-size:12px}.tabs.five i{display:block;width:max-content;margin:3px auto}
+.casehead{grid-template-columns:1.4fr 1fr auto;grid-template-areas:"company company deadline" "amount margin arrow" "flags flags flags";gap:8px 10px;padding:15px}
+.company{grid-area:company}.deadline{grid-area:deadline;text-align:right;align-self:start}.money{grid-area:amount}.gross{grid-area:margin}.flags{grid-area:flags}.chev{grid-area:arrow;width:19px;justify-self:end}
+.casehead small{font-size:11px;margin:0 0 2px}.flags small{display:none}.casehead .co,.casehead .amt{font-size:16px}
+.casebody{padding:14px}.lineinfo{gap:8px 14px;justify-content:start}.details{grid-template-columns:1fr;gap:8px;margin:12px 0}.detailbox{padding:11px 12px;font-size:13px}.parthead{display:none}.part:not(.parthead){font-size:13px;grid-template-columns:1fr 1fr 1fr;gap:6px;text-align:left}.part b:first-child{grid-column:1/-1}.part small{display:block;font-size:11px}
+.control button{flex:1;padding:11px 6px}.control small{width:100%;text-align:right}.listinfo,.listinfo select{font-size:12px}
+#when{display:grid;grid-template-columns:auto 1fr}#when select,#when input{width:100%}#editor .actions small{flex-basis:100%}
+}
+@media(max-width:380px){.tabs button{font-size:12px}.tabs i{display:block;width:max-content;margin:3px auto}.titlebar .searchIcon{max-width:none;flex-basis:100%}}
+@media print{#paper{overflow-wrap:anywhere}.bar,nav,#toast,dialog,#editor,#inbox{display:none!important}}
+</style><style>
+#settings{max-width:1040px}#rulesForm{display:grid;grid-template-columns:1.55fr 1fr;gap:22px;align-items:start;margin-top:20px}
+.rulecard{background:white;border:1px solid #d6e0e9;border-radius:14px;padding:24px;box-shadow:0 3px 8px #16334705}
+.rulecard h2{font-size:18px;margin:0}#settings p,#savedState{font-size:13px;color:#546a80;line-height:1.7;margin-block:10px 16px}
+.rulecard label{display:flex;align-items:center;justify-content:space-between;font-weight:600;border-top:1px solid #e4ecf2;padding:16px 0;gap:8px;font-size:15px}
+.rulecard label:last-child{padding-bottom:0}.rulecard input,.rulecard select{font-size:16px;min-height:42px;padding:7px;border:1px solid #bccdd9;border-radius:7px;color:#16344c;background:white}
+.rulecard select{width:190px}.rulecard input{width:132px;text-align:right}.rulecard label span{font-size:14px;font-weight:400;white-space:nowrap}
+#simulation{padding:16px;background:#eff8f7;border-radius:10px;color:#115f5b}#simulation strong{display:block;font-size:25px;margin:5px 0}#simulation small{color:#31565b}
+#simulation meter{display:block;width:100%;height:18px;margin:4px 0 8px}
+#applyRules{width:100%;margin:4px 0 12px}.rulecard button{flex:1;padding:10px 5px;font-size:14px}.rulecard button:disabled{opacity:.5;cursor:default}
+@media(max-width:890px){#rulesForm{grid-template-columns:1fr;gap:12px}.rulecard{padding:16px}.bar nav button{padding-inline:5px}.bar nav{margin-left:0}}
+@media(max-width:520px){.bar nav button{font-size:12px;padding-inline:0}.bar nav i{padding:1px 4px;margin-left:2px}.rulecard label{font-size:13px;flex-wrap:wrap;padding:12px 0}.rulecard input{width:102px}.rulecard select{width:172px}.rulecard label span{font-size:13px}#rulesForm{margin-top:8px}}
+@media(max-width:360px){.rulecard label{display:grid;grid-template-columns:1fr}.rulecard select{width:100%}.rulecard input{width:calc(100% - 55px)}}
+@media print{#settings{display:none!important}}
+#board{display:flex;align-items:center;gap:6px;background:none;border:1px solid #56748c;color:#effaff;font-size:13px;padding:7px 11px;margin-left:8px;white-space:nowrap}
+#board svg{width:18px;color:#76e7ca}#board.active,#board:hover{background:#214b5d;border-color:#69dabe}
+#dashboard .flex{justify-content:space-between;margin-bottom:18px}#scope7{width:auto;max-width:46%;font-size:15px}
+#dashboard p{font-size:13px;color:#566d80;line-height:1.65;margin:8px 0}
+#dashboard h2{font-size:18px;margin:0}
+.headline7,.box7,.tiles7 button{border-radius:14px;border:1px solid #dae4eb;background:white;box-shadow:0 2px 6px #16344c05}
+.headline7{display:flex;gap:32px;align-items:center;padding:24px 36px;background:linear-gradient(110deg,#103147,#174e59);color:white}
+#dashboard .headline7 p{color:#c4dfe4;margin-bottom:0}
+#dashboard .headline7 h2{color:white;font-size:24px;margin:6px 0 10px}
+.goal7{color:#86f0d8;font-size:14px;font-weight:700}
+.ring7{background:conic-gradient(#68e2c3 var(--arc),#ffffff2b 0);padding:12px;width:154px;height:154px;border-radius:50%;flex:none}
+.ring7 div{height:100%;background:#123a4d;display:grid;place-content:center;text-align:center;font-size:13px;border-radius:50%}
+.ring7 strong{font-size:30px;line-height:1.3}
+.tiles7,.panes7{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:18px 0}
+.tiles7 button{text-align:left;padding:14px 22px;color:#426077;font-size:14px}
+.tiles7 button:hover,.jump7:hover{background:#edfafa;border-color:#44b69e}
+.tiles7 span{float:right;font-size:24px;color:#527384}.tiles7 strong{display:block;font-size:28px;color:#143450}.tiles7 small{font-size:14px}
+.panes7{grid-template-columns:1fr 1fr}.box7{padding:22px;min-width:0}
+.reason7{display:grid;align-items:center;grid-template-columns:8em 1fr 4em;font-size:14px;margin-top:20px}
+.reason7 div{background:#edf2f6;border-radius:6px;height:10px}.reason7 div div{background:#148977}.reason7 b{text-align:right}
+.jump7{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:none;border-top:1px solid #e1eaf1;border-radius:0;padding:10px 0;background:white;font-size:14px}
+.jump7 span:first-child{flex:1;overflow-wrap:anywhere;white-space:normal}.jump7 small{display:block;color:#61788a;margin-top:3px}.jump7 b{font-size:20px;color:#5b7589}
+@media(max-width:1040px){.bar nav{gap:0;margin-left:6px}.bar nav button{padding-inline:7px}.bar .demo{display:none}#board{margin-left:auto}}
+@media(max-width:820px){.bar nav{margin:0}.bar nav button{padding-inline:0}.panes7{grid-template-columns:1fr}.tiles7{grid-template-columns:1fr 1fr}.tiles7,.panes7{gap:10px;margin:12px 0}.box7{padding:16px}.headline7{padding:18px;gap:16px}#board{padding:5px 8px}.tiles7 button{padding:10px 16px}}
+@media(max-width:600px){.headline7{flex-direction:column;text-align:center;gap:10px}.ring7{width:130px;height:130px;padding:9px}#dashboard .headline7 h2{font-size:18px}#dashboard h1{font-size:19px}#scope7{font-size:14px;padding:7px}#dashboard .flex{gap:4px}.reason7{font-size:13px;grid-template-columns:7.6em 1fr 3em}}
+@media print{#dashboard{display:none!important}}
+</style></head><body>
+<header><div class="bar"><div class="brand"><svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="3" width="20" height="24" rx="4"/><path d="M10 10h10M10 15h5M10 20h4m3 0 2 2 5-6"/></svg>みらい商事</div><nav aria-label="画面切り替え"><button id="manager">承認一覧<i id="pendingCount"></i></button><button id="sales">営業一覧<i id="returnCount"></i></button><button id="compose">見積書作成</button><button id="admin">管理者設定</button></nav><button id="board"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="3"><path d="M4 17V9 M10 17V3 M16 17V6"/></svg>ダッシュボード</button>
+<span class="push demo">架空データ・試作版</span></div></header>
+<main id="dashboard" hidden><div class="flex"><h1>ダッシュボード</h1><select id="scope7" aria-label="担当者で絞り込み"></select></div><div id="stats7" aria-live="polite"></div></main><main id="settings" hidden>
+<div class="flex"><h1>管理者設定</h1><span id="savedState" class="push"></span></div>
+<form id="rulesForm">
+<div class="rulecard"><h2>承認を省略できる条件</h2><p>すべての条件を満たすと、営業担当者がそのまま見積書を発行できます。</p>
+<label>見積金額（税抜）<span><input id="limit" type="number" min="1" max="999999999" required> 円未満</span></label>
+<label>顧客区分<select id="audience"><option value="existing">既存顧客のみ</option><option value="all">新規・既存どちらも</option></select></label>
+<label>販売条件<select id="pricing"><option value="discount">値引き可</option><option value="list">定価販売のみ</option></select></label>
+<label id="discountRow">商品ごとの値引率<span><input id="discount" type="number" min="0" max="100" step="0.1" required> ％以下</span></label>
+<label>見積全体の粗利率<span><input id="overall" type="number" min="0" max="100" step="0.1" required> ％以上</span></label>
+<label>商品ごとの粗利率<span><input id="floorRate" type="number" min="0" max="100" step="0.1" required> ％以上</span></label>
+</div>
+<div><div class="rulecard"><h2>承認件数の試算</h2><p id="basis"></p><div id="simulation" aria-live="polite"></div>
+<p>申請・発行済みの見積書はそのままです。新しい条件は作成中の見積書と、次回の申請・発行に適用されます。</p>
+<button class="primary" id="applyRules">設定を保存</button>
+<div class="flex"><button type="button" id="undoRules">変更を取り消す</button><button type="button" id="resetRules">初期値に戻す</button></div>
+</div><p>管理者操作のデモです。再読み込みで設定と見積書が初期状態に戻ります。</p></div>
+</form></main>
+<main id="inbox">
+<div class="titlebar"><h1 id="inboxTitle">見積承認</h1><label class="searchIcon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><input type="search" id="lookup" aria-label="顧客名・担当者・番号で検索" placeholder="顧客名・担当者・番号"></label></div>
+<div class="tabs" id="tabs"></div>
+<div class="listinfo"><span id="listCount" aria-live="polite"></span><select id="sorting" aria-label="並び順"><option value="old">申請が古い順</option><option value="new">申請が新しい順</option><option value="due" selected>提出期限が近い順</option></select></div>
+<div id="cases"></div><p id="foot">架空の見積書で営業・課長の両方を体験できます。再読み込みで初期状態に戻ります。</p>
+</main>
+<div role="status" hidden id="toast"></div>
+<main id="editor" hidden><section class="sheet"><div class="top"><div class="num"><span id="ref"></span><br><small id="date"></small></div><h1>見積書</h1><div id="status" class="badge" aria-live="polite"></div></div>
+<div class="customer"><div><label class="label" for="client">見積先</label><div class="cust"><button id="client" class="finder" aria-haspopup="dialog"><span id="company"></span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg></button><b>御中</b><span class="tag" id="kind"></span><button class="ghost" id="create">＋ 新規入力</button></div></div><div class="total"><small>お見積金額（税込）</small><div class="big" id="total"></div></div></div>
+<div id="when"><label for="due">お客様への提出期限</label><input type="date" id="due" required><label for="rep">営業担当者</label><select id="rep"></select></div><div id="note" class="detailbox backnote" hidden></div>
+<div class="grid head"><span>No.</span><span>商品名</span><span>定価</span><span>数量</span><span>値引率</span><span>販売単価</span><span>金額（税抜）</span><span>粗利率</span><span></span></div>
+<div id="rows"></div><div class="flex"><button id="add" class="ghost">＋ 明細を追加</button><small class="push">単位は円</small></div>
+<div class="lower"><div><div id="panel" class="panel"><b id="msg"></b><ul id="why"></ul><div id="reason" hidden><label for="memo">承認依頼の理由（必須）</label><textarea id="memo" rows="2" placeholder="例）新設案件の一括購入に伴う特別価格"></textarea></div></div>
+<details><summary>承認を省略できる条件</summary><p id="ruleText"></p><p>販売単価は円未満を四捨五入し、消費税は税抜合計の10％を円未満切り捨てで計算。粗利率は丸める前の値で判定します。</p></details></div><div class="amounts" id="amounts"></div></div>
+</section><div class="actions"><small>入力内容は再読み込みで消えます。</small><button id="start" hidden>新規作成</button><button id="draft">下書き保存</button><button id="reset">初期値に戻す</button><button id="action" class="primary"></button></div></main>
+<dialog id="picker" aria-labelledby="picktitle"><div class="picktop"><div class="flex"><h2 id="picktitle"></h2><button id="cancel" class="push ghost">閉じる</button></div><input type="search" id="term" autocomplete="off"><small id="count" aria-live="polite"></small></div><div id="choices"></div><div class="pickfoot flex"><button id="prev">前の10件</button><small id="page"></small><button id="next">次の10件</button><button id="createNew" class="primary">新規の見積先として使用</button></div></dialog>
+<dialog id="deleteDialog" aria-labelledby="deleteTitle" aria-describedby="deleteItem"><h2 id="deleteTitle">この明細を削除しますか？</h2><p id="deleteItem"></p><div class="actions"><button type="button" id="deleteCancel" autofocus>キャンセル</button><button type="button" id="deleteConfirm">削除する</button></div></dialog>
+<dialog id="dialog" aria-labelledby="promptTitle"><form id="decision">
+<h2 id="promptTitle"></h2><p id="promptText"></p><label id="returnLabel" hidden>差し戻し理由（必須）<textarea id="comment" rows="3" maxlength="500" placeholder="修正してほしい内容を入力"></textarea></label><small>体験版のため、外部には送信されません。</small><div class="actions"><button type="button" id="close">キャンセル</button><button class="primary" id="go" type="submit"></button></div>
+</form></dialog>
+<div id="paper"></div>
+<script>
+const $=id=>document.getElementById(id),yen=n=>'¥'+n.toLocaleString('ja-JP'),rate=(g,s)=>s?(100*g/s).toFixed(1)+'%':'—',date=new Date().toLocaleDateString('ja-JP')
+$('date').textContent=date
+const catalog=[['オフィスデスク',100000,85000],['オフィスチェア',80000,56000],['キャビネット',50000,32500],['コピー用紙 5冊組',3000,2850],['卓上ライト',10000,6500],['モニターアーム',20000,14000],['会議テーブル',150000,96000],['書類トレー',1000,800]]
+const categories=['デスク','チェア','キャビネット','書棚','サイドワゴン','ラウンジソファ','会議テーブル','ホワイトボード','パーティション','収納ラック','卓上ライト','モニター台','電話台','傘立て','受付カウンター','ロッカー','文書トレー']
+for(let j=0;j<2992;j++){
+ const n=Math.floor(j/categories.length),price=5000+(j*13%180)*500
+ catalog.push([categories[j%categories.length]+' '+['白','黒','木目','灰'][n%4]+' '+String(Math.floor(n/4)+1).padStart(2,'0'),price,Math.round(price*(60+j%32)/100)])
+}
+const clients=['株式会社 青葉企画','北斗デザイン株式会社','株式会社 つばさ工房'].map((name,i)=>({name,fresh:i===2}))
+const key=s=>s.normalize('NFKC').toLowerCase().replace(/[\s‐‑－-]/g,'').replace(/\(株\)/g,'株式会社')
+const list=(arr,t)=>arr.map((item,id)=>{const name=t==='P'?item[0]:item.name,code=t+'-'+String(id+1).padStart(4,'0');return {name,code,id,search:key(name+code)}})
+const goods=list(catalog,'P'),accounts=list(clients,'C')
+let rows,last,customer,mode,target,offset,results
+function openPicker(type,i){
+ mode=type;target=i;offset=0
+ const isProduct=type==='product',isNew=type==='new',term=$('term')
+ $('picktitle').textContent=isNew?'新規の見積先':isProduct?'商品を選択':'見積先を選択'
+ term.type=isNew?'text':'search'
+ term.maxLength=80
+ term.placeholder=isNew?'会社名を入力（御中は不要）':isProduct?'商品名・商品コードで検索（例：デスク、P-0001）':'会社名・顧客コードで検索'
+ term.setAttribute('aria-label',term.placeholder)
+ term.value=isNew&&customer?.unregistered?customer.name:''
+ search();$('picker').showModal();term.focus()
+}
+function search(){
+ offset=0
+ const words=$('term').value.trim().split(/\s+/).map(key)
+ results=(mode==='product'?goods:accounts).filter(a=>words.every(w=>a.search.includes(w)))
+ display()
+}
+function display(){
+ const product=mode==='product',fresh=mode==='new',box=$('choices'),val=$('term').value.trim(),n=results.length
+ box.replaceChildren()
+ $('prev').hidden=$('next').hidden=$('page').hidden=!product||n<=10
+ $('createNew').hidden=product
+ $('createNew').disabled=fresh&&(!val||!key(val))
+ $('createNew').textContent=fresh?'この見積書に使用':'＋ 新規入力'
+ $('prev').disabled=!offset;$('next').disabled=offset+10>=n
+ $('page').textContent=(offset+1)+'〜'+Math.min(offset+10,n)+'件'
+ $('count').textContent=fresh?('顧客マスターには登録されません。'+(rules.audience==='existing'?'新規顧客は課長の承認が必要です。':'')):n.toLocaleString('ja-JP')+'件の候補'+(product?'　／　表示価格は税抜定価':'')
+ if(fresh){
+ let p=document.createElement('p')
+ p.textContent='架空の会社名でお試しください。'
+ box.append(p)
+ }else{
+ if(!n)box.innerHTML='<p>候補が見つかりません。'+(product?'別のキーワードをお試しください。':'未登録の場合は「新規入力」を選択してください。')+'</p>'
+ for(const a of results.slice(offset,offset+10)){
+ const b=document.createElement('button')
+ b.innerHTML='<small>'+a.code+'</small><span>'+a.name+'</span><b>'+(product?yen(catalog[a.id][1]):clients[a.id].fresh?'新規':'既存')+'</b>'
+ b.onclick=()=>{
+ $('picker').close()
+ if(product){
+ if(target===rows.length)rows.push({id:a.id,q:1,d:0,key:++lineId})
+ else if(rows[target].id!==a.id)rows[target].id=a.id
+ draw();document.querySelectorAll('.prod')[target].focus()
+ }else{customer=clients[a.id];update()}
+ }
+ box.append(b)
+ }
+ }
+ box.scrollTop=0
+}
+$('createNew').onclick=()=>{
+ if(mode!=='new'){const v=$('term').value;mode='new';$('picktitle').textContent='新規の見積先';$('term').placeholder='会社名を入力（御中は不要）';$('term').setAttribute('aria-label','新規会社名');$('term').value=v;search();$('term').focus();return}
+ const name=$('term').value.trim().replace(/\s*御中$/,'').trim()
+ if(!key(name)){$('count').textContent='会社名を入力してください。';return}
+ const existing=clients.find(c=>key(c.name)===key(name))
+ if(existing){$('count').textContent='登録済みの会社です。見積先を選択し直してください。';return}
+ customer={name,fresh:true,unregistered:true};$('picker').close();update()
+}
+$('cancel').onclick=()=>$('picker').close()
+$('term').oninput=search
+$('term').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();if(mode==='new')$('createNew').click();else if(results.length===1)$('choices').firstElementChild.click()}}
+$('prev').onclick=()=>{offset-=10;display()}
+$('next').onclick=()=>{offset+=10;display()}
+
+$('deleteCancel').onclick=()=>$('deleteDialog').close()
+
+function draw(){
+ $('rows').innerHTML=rows.map((r,i)=>'<div class="grid item"><span class="index">'+(i+1)+'</span><button class="finder prod" aria-haspopup="dialog" aria-label="商品 '+(i+1)+' を検索　'+catalog[r.id][0]+'"><span>'+catalog[r.id][0]+'</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg></button><span><small class="m">定価</small><span class="price">'+yen(catalog[r.id][1])+'</span></span><label><small class="m">数量</small><input aria-label="数量 '+(i+1)+'" type="number" min="1" max="9999" step="1" value="'+r.q+'"></label><label><small class="m">値引率</small><span class="pct"><input aria-label="値引率 '+(i+1)+'" type="number" min="0" max="100" step="0.1" value="'+r.d+'">%</span></label><span><small class="m">販売単価</small><b class="unit"></b></span><span><small class="m">金額（税抜）</small><b class="sub"></b></span><span><small class="m">粗利率</small><b class="margin"></b></span><button aria-label="明細 '+(i+1)+' を削除" class="x" '+(rows.length===1?'disabled':'')+'>削除</button></div>').join('')
+ document.querySelectorAll('.item').forEach((el,i)=>{
+ const [q,d]=el.querySelectorAll('input')
+ el.querySelector('.prod').onclick=()=>openPicker('product',i)
+ q.oninput=d.oninput=()=>{rows[i].q=q.value;rows[i].d=d.value;update()}
+ el.querySelector('button.x').onclick=()=>{
+   if(rows.length<=1)return
+   const row=rows[i],modal=$('deleteDialog')
+   $('deleteItem').textContent=(i+1)+'行目　'+catalog[row.id][0]+'（数量 '+(row.q||'未入力')+'）'
+   modal.showModal()
+   $('deleteConfirm').onclick=()=>{
+     modal.close()
+     if(rows.length<=1||rows[i]!==row)return
+     rows.splice(i,1);draw()
+     document.querySelectorAll('.prod')[Math.min(i,rows.length-1)].focus()
+   }
+ }
+ });update()
+}
+const defaults={limit:300000,audience:'existing',pricing:'discount',discount:10,overall:20,floorRate:10}
+let rules={...defaults}
+const maxDiscount=t=>t.pricing==='list'?0:t.discount
+const below=(g,s,n)=>g*1000<s*Math.round(n*10)
+function describe(t){
+ return (t.audience==='existing'?'既存顧客のみ':'新規・既存顧客とも対象')+'。税抜合計が'+yen(t.limit)+'未満。'+(t.pricing==='list'?'定価販売のみ':'各商品の値引率が'+t.discount+'％以下')+'。粗利率は見積全体で'+t.overall+'％以上、商品ごとに'+t.floorRate+'％以上。'
+}
+function calculate(rows,fresh,t=rules){
+ let total=0,profit=0,errors=[],why=[],items=[]
+ if(fresh&&t.audience==='existing')why.push('新規顧客のため確認が必要です。')
+ rows.forEach(({id,q,d},i)=>{
+ let [name,p,cost]=catalog[id],unit=Math.round(p*(1000-Math.round(d*10))/1000),s=unit*q,g=s-cost*q
+ if(q===''||!Number.isInteger(+q)||q<1||q>9999||d===''||!Number.isFinite(+d)||d<0||d>100||Math.abs(d*10-Math.round(d*10))>1e-7){errors.push((i+1)+'行目の数量は1〜9999の整数、値引率は0〜100％（小数1桁まで）で入力してください。');items.push(null);return}
+ let low=below(g,s,t.floorRate)
+ if(d>maxDiscount(t))why.push(name+(t.pricing==='list'?'が定価販売ではありません。':'の値引率が'+t.discount+'％を超えています。'))
+ if(low)why.push(name+'の粗利率が'+t.floorRate+'％未満です。')
+ items.push({name,q:+q,unit,s,g,low});total+=s;profit+=g
+ })
+ if(total>=t.limit)why.push('税抜合計が'+yen(t.limit)+'以上です。')
+ if(below(profit,total,t.overall))why.push('見積全体の粗利率が'+t.overall+'％未満です。')
+ return {t,items,total,profit,errors,why,tax:Math.floor(total/10)}
+}
+function update(){
+ $('ruleText').textContent=describe(rules)
+ const fresh=customer.fresh; $('company').textContent=customer.name; $('kind').classList.toggle('new',fresh)
+ $('kind').textContent=fresh?'新規':'既存'
+ const {items,total,profit,errors,why,tax}=last=calculate(rows,fresh)
+ document.querySelectorAll('.item').forEach((el,i)=>{
+ const m=items[i];for(const [k,v] of [['unit',m?yen(m.unit):'—'],['sub',m?yen(m.s):'—'],['margin',m?rate(m.g,m.s):'—']])el.querySelector('.'+k).textContent=v
+ el.querySelector('.margin').classList.toggle('bad',!!m?.low);el.querySelector('.pct').classList.toggle('bad',rows[i].d>maxDiscount(rules))
+ })
+ const invalid=errors.length>0,need=why.length>0
+ $('status').textContent=invalid?'入力を確認':need?'承認必要':'承認不要'
+ for(let k of ['status','panel'])$(k).classList.toggle('warn',invalid||need)
+ $('msg').textContent=invalid?'入力内容を確認してください':need?'課長の承認が必要な理由':'承認不要・見積書を発行できます'
+ $('why').innerHTML=(invalid?errors:why).map(s=>'<li>'+s+'</li>').join('')
+ $('reason').hidden=invalid||!need
+ $('action').disabled=invalid
+ $('action').textContent=invalid?'入力を確認':need?'承認依頼':'発行・PDF保存'
+ $('total').textContent=invalid?'—':yen(total+tax)
+ $('amounts').innerHTML=[['税抜合計',yen(total)],['消費税（10％）',yen(tax)],['税込合計',yen(total+tax),'sum'],['粗利額 ／ 全体粗利率',yen(profit)+' ／ '+rate(profit,total),'profit']].map(([k,v,c])=>'<div class="'+(c||'')+'"><span>'+k+'</span><b>'+(invalid?'—':v)+'</b></div>').join('')
+}
+const esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const copy=v=>structuredClone(v)
+let serial=10,lineId=0,editId=null,stage='manager',filter='pending',expanded=null,timer,dirty=false
+const dateKey=(plus=0)=>{let d=new Date();d.setDate(d.getDate()+plus);return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
+const md=d=>d.slice(5).replace('-','/'), stamp=t=>new Date(t).toLocaleString('ja-JP',{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false})
+const code=n=>'QT-003-'+String(n).padStart(3,'0')
+const labels={pending:'未承認',approved:'承認済み',returned:'差し戻し',auto:'承認不要',draft:'下書き'}
+const reps=['佐藤 葵','鈴木 蓮','高橋 結衣','伊藤 陽太']
+const records=[]
+function sample(id,name,status,days,minutes,items,reason,returned='',fresh=false){
+ const r={id,customer:{name,fresh},rep:reps[(id-1)%4],due:dateKey(days),time:Date.now()-minutes*60000,rows:items.map(([id,q,d=0])=>({id,q,d,key:++lineId})),status,reason,returned}
+ if(status==='approved'||status==='returned')r.reviewed=r.time+600000
+ records.push(r);return r
+}
+sample(1,'株式会社 青葉企画','pending',0,210,[[0,3],[1,2]],'新オフィス開設に伴う一括購入です。本日中の見積提出を希望されています。')
+let second=sample(2,'北斗デザイン株式会社','pending',1,150,[[1,3,12],[4,2]],'年間契約の更新に合わせて、チェアのみ12％の値引きに調整しました。')
+second.prev={...copy(second),status:'returned',reason:'年間契約の更新に伴う特別価格です。',returned:'チェアの値引率を12％までに抑えてください。',time:second.time-3000000}
+second.prev.rows[0].d=15
+sample(3,'株式会社 つばさ工房','pending',2,85,[[5,6],[4,3]],'初回取引です。与信確認済みで、定価でのご提案です。','',true)
+sample(4,'西浜オフィス株式会社','pending',0,25,[[3,12],[2,2]],'継続取引先です。用紙は前回と同単価で、収納家具とまとめて販売します。')
+sample(5,'東都企画株式会社','approved',1,400,[[6,3]],'会議室の改装に伴う追加発注です。')
+sample(6,'株式会社 青葉企画','approved',3,330,[[0,4],[1,4]],'支店開設のための一括購入です。')
+sample(7,'北斗デザイン株式会社','returned',1,120,[[0,2,12],[1,1]],'競合見積に合わせて値引きを希望します。','デスクの粗利が低いため、値引率を5％に変更してください。')
+sample(8,'株式会社 青葉企画','auto',4,480,[[1,2],[2,1]],'')
+sample(9,'西浜オフィス株式会社','auto',2,310,[[4,8],[5,4]],'')
+for(const r of records)r.policy=rules
+const calc=r=>calculate(r.rows,r.customer.fresh,r.status==='draft'?rules:r.policy)
+function notify(msg){clearTimeout(timer);$('toast').textContent=msg;$('toast').hidden=false;timer=setTimeout(()=>$('toast').hidden=true,3500)}
+function ask(title,text,label,run,comment=false){
+ $('promptTitle').textContent=title;$('promptText').textContent=text;$('go').textContent=label
+ const c=$('comment');$('returnLabel').hidden=!comment;c.value='';c.required=comment;c.setCustomValidity('');c.oninput=()=>c.setCustomValidity('')
+ $('decision').onsubmit=e=>{e.preventDefault();if(comment&&!c.value.trim()){c.setCustomValidity('差し戻し理由を入力してください。');c.reportValidity();return}
+ $('dialog').close();run(c.value.trim())}
+ $('dialog').showModal();if(comment)c.focus()
+}
+$('close').onclick=()=>$('dialog').close()
+function refreshCounts(){
+ for(let [id,s] of [['pendingCount','pending'],['returnCount','returned']]){
+ const n=records.filter(r=>r.status===s).length;$(id).textContent=n;$(id).hidden=!n}
+}
+function initialOrder(role,state){return state==='pending'?(role==='manager'?'due':'old'):'new'}
+function view(v,s='pending',open=null){
+ stage=v;filter=s;expanded=open
+ for(let key of ['manager','sales','compose','admin','board']){$(key).classList.toggle('active',v===key);$(key).setAttribute('aria-pressed',v===key)}
+ $('dashboard').hidden=v!=='board';$('settings').hidden=v!=='admin';$('inbox').hidden=v==='compose'||v==='admin'||v==='board';$('editor').hidden=v!=='compose'
+ $('lookup').value='';$('sorting').value=initialOrder(v,s)
+ if(v==='board')drawBoard()
+ else if(v==='admin')simulate()
+ else if(v!=='compose')render()
+ else update()
+ refreshCounts();window.scrollTo(0,0)
+ if(open)document.getElementById('case'+open)?.scrollIntoView({block:'nearest'})
+}
+function deadline(r){
+ let today=dateKey(),late=r.due<today,now=r.due===today,soon=r.due===dateKey(1),closed=['approved','auto'].includes(r.status)
+ let tag=closed?'normal':late?'late':now?'past':soon?'soon':'normal'
+ return '<span class="'+tag+'">'+(closed?'':late?'期限切れ ':now?'本日 ':soon?'明日 ':'')+md(r.due)+'</span>'
+}
+function triggers(r,c,group=false){
+ let items=[]
+ if(r.customer.fresh&&c.t.audience==="existing")items.push('新規顧客')
+ if(c.total>=c.t.limit)items.push(group?'金額上限に到達':yen(c.t.limit)+'以上')
+ if(r.rows.some(x=>x.d>maxDiscount(c.t)))items.push('値引率超過')
+ if(c.items.some(x=>x.low))items.push('商品粗利不足')
+ if(below(c.profit,c.total,c.t.overall))items.push('全体粗利不足')
+ return items
+}
+function reasons(r,c){
+ const items=triggers(r,c)
+ return items.length?items.map(x=>'<span class="flag">'+x+'</span>').join(''):'<span class="done">全条件クリア</span>'
+}
+function differences(r){
+ const a=r.prev
+ if(!a)return ''
+ const changes=[]
+ function diff(k,b,c){if(b!==c)changes.push(k+'　'+b+' → '+c)}
+ diff('見積先',a.customer.name,r.customer.name);diff('顧客区分',a.customer.fresh?'新規':'既存',r.customer.fresh?'新規':'既存')
+ diff('提出期限',a.due,r.due);diff('担当者',a.rep,r.rep)
+ for(let old of a.rows){
+ let next=r.rows.find(x=>x.key===old.key),name=catalog[old.id][0]
+ if(!next){changes.push('削除　'+name+' × '+old.q);continue}
+ diff('商品',name,catalog[next.id][0]);diff(catalog[next.id][0]+' 数量',+old.q,+next.q);diff(catalog[next.id][0]+' 値引率',+old.d+'％',+next.d+'％')
+ }
+ for(let x of r.rows)if(!a.rows.some(o=>o.key===x.key))changes.push('追加　'+catalog[x.id][0]+' × '+x.q+'（値引率 '+x.d+'％）')
+ diff('税抜合計',yen(calc(a).total),yen(calc(r).total));diff('申請理由',a.reason||'なし',r.reason||'なし')
+ return '<div class="detailbox changes"><h3>前回からの変更点</h3><p>'+esc(changes.join('\n')||'見積内容の変更なし')+'</p>'+(a.returned?'<p>前回の差し戻し理由　'+esc(a.returned)+'</p>':'')+'</div>'
+}
+function info(h,v){return '<div><small>'+h+'</small><b>'+esc(v)+'</b></div>'}
+const control=(cmd,name,cls='')=>'<button data-cmd="'+cmd+'" class="'+cls+'">'+name+'</button>'
+function body(r,c){
+ let pending=r.status==='pending',closed=['approved','auto'].includes(r.status)
+ const cols=['商品名','数量','値引率','販売単価','税抜金額','粗利率']
+ const parts=c.items.map((x,i)=>'<div class="part">'+[x.name,x.q,+r.rows[i].d+'％',yen(x.unit),yen(x.s),rate(x.g,x.s)].map((v,j)=>'<b class="'+((j===5&&x.low)||(j===2&&r.rows[i].d>maxDiscount(c.t))?'bad':'')+'">'+(j?'<small>'+cols[j]+'</small>':'')+esc(v)+'</b>').join('')+'</div>').join('')
+ return '<div class="lineinfo">'+info('見積番号',code(r.id))+info('顧客区分',r.customer.fresh?'新規':'既存')+info(r.status==='auto'?'発行日時':r.status==='draft'?'保存日時':'申請日時',stamp(r.time))+info('お客様への提出期限',r.due)+(r.reviewed?info('処理日時',stamp(r.reviewed)):'')+info('税込合計',yen(c.total+c.tax))+'</div>'+
+ (r.returned?'<div class="detailbox backnote"><h3>差し戻し理由</h3><p>'+esc(r.returned)+'</p></div>':'')+
+ '<div class="details"><div class="detailbox"><h3>承認判定の根拠</h3><p>'+esc(c.why.join('\n')||'すべての条件を満たしています。')+'</p></div><div class="detailbox"><h3>営業担当者の申請理由</h3><p>'+esc(r.reason||'—')+'</p></div></div>'+differences(r)+
+ '<div class="parts"><div class="part parthead">'+cols.map(h=>'<span>'+h+'</span>').join('')+'</div>'+parts+'</div><div class="control"><small style="margin-right:auto">粗利額　'+yen(c.profit)+'</small>'+
+ (stage==='manager'&&pending?control('back','差し戻し','retbtn')+control('ok','承認する','primary'):'')+
+ (stage==='sales'&&!pending?control('edit',r.status==='returned'?'修正して再申請':closed?'編集して再判定':'下書きを編集','primary'):'')+
+ (closed?control('print','印刷・PDF保存'):'')+(stage==='sales'&&pending?'<small>課長の承認待ちです</small>':'')+'</div>'
+}
+function render(){
+ const manager=stage==='manager'
+ $('inboxTitle').textContent=manager?'見積承認':'営業の見積一覧'
+ const tabs=manager?['pending','approved','returned','auto']:['draft','pending','approved','returned','auto']
+ $('tabs').classList.toggle('five',!manager)
+ $('tabs').innerHTML=tabs.map(s=>'<button data-state="'+s+'" class="'+(s===filter?'active':'')+'" aria-pressed="'+(s===filter)+'">'+(!manager&&s==='pending'?'承認待ち':labels[s])+'<i>'+records.filter(r=>r.status===s).length+'</i></button>').join('')
+ const q=key($('lookup').value),order=$('sorting').value
+ const data=records.filter(r=>r.status===filter&&key(r.customer.name+r.rep+code(r.id)).includes(q)).sort((a,b)=>order==='due'?a.due.localeCompare(b.due)||a.time-b.time:order==='old'?a.time-b.time:b.time-a.time)
+ $('listCount').textContent=data.length+'件'+(filter==='pending'?'　うち本日期限 '+data.filter(r=>r.due===dateKey()).length+'件':'')
+ $('cases').innerHTML=data.map(r=>{
+ const c=calc(r),open=r.id===expanded
+ return '<article class="case '+(open?'expanded':'')+'" id="case'+r.id+'" data-id="'+r.id+'"><button class="casehead" aria-expanded="'+open+'" data-cmd="toggle" aria-controls="body'+r.id+'">'+
+ '<span class="company"><small>'+code(r.id)+(r.prev&&r.status!=='draft'?'<span class="again">再申請</span>':'')+'</small><b class="co">'+esc(r.customer.name)+'</b></span>'+
+ '<span class="money"><small>税抜合計</small><b class="amt">'+yen(c.total)+'</b></span><span class="gross"><small>粗利率</small><b class="pctv '+(below(c.profit,c.total,c.t.overall)?'bad':'')+'">'+rate(c.profit,c.total)+'</b></span>'+
+ '<span class="flags"><small>担当　'+esc(r.rep)+'</small><span class="m">担当　'+esc(r.rep)+'</span>'+reasons(r,c)+'</span>'+
+ '<span class="deadline"><small>提出期限</small>'+deadline(r)+'</span><svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 9 7 7 7-7"/></svg></button>'+
+ '<div class="casebody" id="body'+r.id+'" '+(open?'':'hidden')+'>'+(open?body(r,c):'')+'</div></article>'
+ }).join('')||'<div id="blank">'+(q?'該当する見積書がありません。':'この区分の見積書はありません。')+'</div>'
+ refreshCounts()
+}
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;filter=b.dataset.state;expanded=null;$('sorting').value=initialOrder(stage,filter);$('lookup').value='';render()}
+$('sorting').onchange=render;$('lookup').oninput=render
+function printDoc(r){
+ const {items,total,tax}=calc(r)
+ $('paper').innerHTML='<h1>見積書</h1><p>'+new Date(r.time).toLocaleDateString('ja-JP')+'　'+code(r.id)+'<br>株式会社みらい商事（架空）</p><h2>'+esc(r.customer.name)+' 御中</h2><section>お見積金額（税込）　'+yen(total+tax)+'</section><table><thead><tr><th>商品名</th><th>数量</th><th>販売単価</th><th>金額（税抜）</th></tr></thead><tbody>'+items.map(m=>'<tr><td>'+esc(m.name)+'</td><td>'+m.q+'</td><td>'+yen(m.unit)+'</td><td>'+yen(m.s)+'</td></tr>').join('')+'</tbody></table><p>税抜合計　'+yen(total)+'<br>消費税（10％）　'+yen(tax)+'<br>税込合計　'+yen(total+tax)+'</p><small>架空データによる見本です。</small>'
+ window.print()
+}
+window.onafterprint=()=>{$('paper').textContent=''}
+$('cases').onclick=e=>{
+ const b=e.target.closest('button[data-cmd]');if(!b)return
+ const id=+b.closest('article').dataset.id,r=records.find(x=>x.id===id),cmd=b.dataset.cmd
+ if(cmd==='toggle'){
+ expanded=expanded===id?null:id;render()
+ const card=$('case'+id);card.querySelector('button').focus({preventScroll:true})
+ if(expanded&&card.getBoundingClientRect().bottom>innerHeight)card.scrollIntoView({block:'start'})
+ return
+ }
+ if(cmd==='print'&&['approved','auto'].includes(r.status)){printDoc(r);return}
+ if(cmd==='edit'&&stage==='sales'&&r.status!=='pending'){
+ const run=()=>{editId=r.id;loadForm();view('compose')}
+ if(dirty)ask('編集中の内容を破棄しますか？','未保存の入力内容が失われます。','破棄して開く',run)
+ else run()
+ return
+ }
+ if(stage!=='manager'||r.status!=='pending')return
+ const back=cmd==='back'
+ if(!back&&cmd!=='ok')return
+ ask(back?'見積書を差し戻しますか？':'見積書を承認しますか？',code(r.id)+'　'+r.customer.name+'\n税抜合計　'+yen(calc(r).total)+'\n担当　'+r.rep,back?'差し戻す':'承認を確定',comment=>{
+ r.status=back?'returned':'approved';r.returned=comment;r.reviewed=Date.now();expanded=null;render()
+ notify(back?'差し戻しました。営業一覧から修正できます。':'承認しました。承認済みに移動しました。')
+ },back)
+}
+function loadForm(){
+ const r=records.find(r=>r.id===editId)
+ rows=r?copy(r.rows):[0,1,2].map(id=>({id,q:1,d:0,key:++lineId}))
+ customer=r?copy(r.customer):clients[0];$('memo').value=r?.reason||'';$('rep').value=r?.rep||reps[0];$('due').value=r?.due||dateKey(2)
+ $('ref').textContent=code(r?.id||serial);$('note').hidden=!r
+ $('note').textContent=r?.returned?'差し戻し理由　'+r.returned:r?.status==='draft'?'下書きの編集':'保存時に以前の承認を解除し、変更後の内容で再判定します。'
+ $('reset').textContent=r?'変更を戻す':'初期値に戻す'
+ $('start').hidden=!r
+ draw();dirty=false
+}
+function capture(status){
+ const idx=records.findIndex(a=>a.id===editId),before=records[idx]
+ const prev=before?.status==='draft'?before.prev:before
+ const r={policy:rules,id:editId??serial++,customer:copy(customer),rep:$('rep').value,due:$('due').value,rows:copy(rows),time:Date.now(),reason:last.why.length?$('memo').value.trim():'',status,prev:prev?{...copy(prev),prev:null}:null,returned:status==='draft'?before?.returned||'':''}
+ if(idx>=0)records[idx]=r;else records.push(r)
+ editId=null;loadForm();view('sales',status,r.id);return r
+}
+function valid(){
+ if(last.errors.length)return false
+ return $('due').reportValidity()
+}
+$('draft').onclick=()=>{
+ if(!valid())return
+ const run=()=>{capture('draft');notify('営業一覧の下書きに保存しました。')}
+ if(records.some(r=>r.id===editId&&['approved','auto'].includes(r.status)))ask('下書きに戻しますか？','現在の承認・発行状態は解除されます。','下書きに戻す',run)
+ else run()
+}
+$('action').onclick=()=>{
+ if(!valid())return
+ if(!last.why.length){const r=capture('auto');notify('承認不要の見積書として発行しました。');printDoc(r);return}
+ const m=$('memo');m.setCustomValidity(m.value.trim()?'':'理由を入力してください');if(!m.reportValidity())return
+ ask('承認依頼の確認',[customer.name,'税抜合計　'+yen(last.total),'提出期限　'+$('due').value,...last.why,'','申請理由',m.value].join('\n'),'申請する',()=>{
+ const r=capture('pending');view('manager','pending',r.id);notify('承認一覧に追加しました。')
+ })
+}
+$('rep').innerHTML=reps.map(n=>'<option>'+n+'</option>').join('')
+$('editor').oninput=()=>dirty=true
+$('editor').onclick=e=>{if(e.target.closest('#add,.prod,#client,#create,.x'))dirty=true}
+$('manager').onclick=()=>view('manager')
+$('sales').onclick=()=>view('sales',records.some(r=>r.status==='returned')?'returned':'pending')
+$('compose').onclick=()=>view('compose')
+$('reset').onclick=()=>loadForm()
+$('start').onclick=()=>{const start=()=>{editId=null;loadForm()};if(dirty)ask('未保存の内容を破棄しますか？','新しい見積書を作成します。','新規作成',start);else start()}
+$('client').onclick=()=>openPicker('client');$('create').onclick=()=>openPicker('new')
+$('add').onclick=()=>openPicker('product',rows.length)
+function readRules(){
+ return Object.fromEntries(Object.keys(defaults).map(k=>[k,typeof defaults[k]==='number'?$(k).valueAsNumber:$(k).value]))
+}
+function setRules(t){for(const k in defaults)$(k).value=t[k];simulate()}
+function simulate(){
+ const t=readRules(),list=t.pricing==='list'
+ $('discountRow').hidden=list;$('discount').disabled=list
+ if(list&&!$('discount').validity.valid)$('discount').value=rules.discount
+ const valid=$('rulesForm').matches(':valid'),changed=Object.keys(defaults).some(k=>rules[k]!==t[k])
+ $('savedState').textContent=changed?'未保存の変更あり':'適用中'
+ $('applyRules').disabled=!changed;$('undoRules').disabled=!changed
+ const data=records.filter(r=>r.status!=='draft')
+ $('basis').textContent='下書きを除く見積書'+data.length+'件を、保存前後の条件で比較します。'
+ if(!valid){$('simulation').textContent='金額は1〜999,999,999円の整数、割合は0〜100％（小数1桁まで）で入力してください。';return}
+ const count=u=>data.filter(r=>calculate(r.rows,r.customer.fresh,u).why.length).length
+ const a=count(rules),b=count(t)
+ $('simulation').innerHTML='承認が必要な見積書<strong>'+a+'件 → '+b+'件</strong><meter min="0" max="'+data.length+'" value="'+(data.length-b)+'"></meter><small>承認不要 '+(data.length-b)+'件（'+Math.round(100*(data.length-b)/data.length)+'％）</small>'
+}
+$('admin').onclick=()=>view('admin')
+$('rulesForm').oninput=simulate
+$('resetRules').onclick=()=>setRules(defaults)
+$('undoRules').onclick=()=>setRules(rules)
+$('rulesForm').onsubmit=e=>{
+ e.preventDefault();const next=readRules()
+ if(next.pricing==='list')next.discount=rules.discount
+ ask('承認条件を変更しますか？',describe(next)+'\n申請・発行済みの見積書の判定は変わりません。','保存する',()=>{
+ rules=next;setRules(rules);update();notify('承認条件を保存しました。')
+ })
+}
+function drawBoard(){
+ const who=$('scope7').value, data=records.filter(r=>r.status!=='draft'&&(!who||r.rep===who))
+ const n=data.length, free=data.filter(r=>r.status==='auto').length, needs=n-free
+ const ratio=n?100*free/n:0, pct=n?Number(ratio.toFixed(1))+'%':'—'
+ const queue=data.filter(r=>r.status==='pending').sort((a,b)=>a.due.localeCompare(b.due)||a.time-b.time)
+ const counts=['金額上限に到達','新規顧客','値引率超過','商品粗利不足','全体粗利不足'].map(k=>[k,0])
+ for(const r of data)if(r.status!=='auto'){
+ const c=calc(r);triggers(r,c,true).forEach(k=>counts.find(a=>a[0]===k)[1]++)
+ }
+ const urgency=queue.filter(r=>r.due<=dateKey()).length
+ $('stats7').innerHTML=`<div class="headline7">
+ <div class="ring7" style="--arc:${ratio}%"><div>承認不要率<strong>${pct}</strong></div></div>
+ <div><div class="goal7">目標 50％以上</div>
+ <h2>${!n?'集計対象なし':ratio>=50?'半減目標を達成':'半減目標まであと '+Number((50-ratio).toFixed(1))+' ポイント'}</h2>
+ <div>全 ${n} 件のうち <b>${free} 件</b> で承認を省略</div>
+ <p>全件に承認が必要だったと仮定した場合の削減率です。</p></div></div>
+ <div class="tiles7">${['pending','approved','returned','auto'].map(k=>`<button data-mode="${k}">${labels[k]} <span>›</span><strong>${data.filter(r=>r.status===k).length}<small> 件</small></strong></button>`).join('')}</div>
+ <div class="panes7"><div class="box7"><h2>承認が必要になった理由</h2>
+ <p>対象 ${needs} 件 · 複数の理由に該当する場合は重複して集計</p>
+ ${counts.sort((a,b)=>b[1]-a[1]).map(([key,count])=>`<div class="reason7">${key}<div><div style="width:${100*count/(needs||1)}%"></div></div><b>${count} 件</b></div>`).join('')}
+ </div><div class="box7"><h2>承認待ちの提出期限</h2>
+ <p>本日までの提出分 ${urgency} 件 · 期限が近い順に最大5件を表示</p>
+ ${queue.slice(0,5).map(r=>`<button class="jump7" data-jump="${r.id}"><span>${esc(r.customer.name)}<small>${esc(r.rep)}　${yen(calc(r).total)}（税抜）</small></span>${deadline(r)}<b>›</b></button>`).join('')||'<p>承認待ちの見積書はありません。</p>'}</div></div>
+ <p>下書きを除き、見積番号ごとの最新の状態を1件として集計します。再申請を含む延べ依頼数は集計に含みません。</p>`
+}
+$('scope7').innerHTML='<option value="">担当者全員</option>'+reps.map(x=>'<option>'+esc(x)+'</option>').join('')
+$('scope7').onchange=drawBoard
+$('board').onclick=()=>view('board')
+$('stats7').onclick=e=>{
+ const btn=e.target.closest('button')
+ if(!btn)return
+ const who=$('scope7').value
+ view('manager',btn.dataset.mode||'pending',Number(btn.dataset.jump)||null)
+ if(who&&!btn.dataset.jump){$('lookup').value=who;render()}
+}
+setRules(rules);loadForm();view('manager')
+</script></body></html>

@@ -1,4 +1,5 @@
 const apps=[
+ {id:3,title:"見積書の作成と承認",name:"見積承認",cat:"申請・承認",text:"金額や値引率、粗利率から承認の要否を自動判定。条件を変えて、承認が必要な見積書が何件になるか試せます。",tags:"見積もり 営業 申請 粗利 差し戻し",pic:"quote.svg",repo:"sho-workai-lab/sho-workai-lab.github.io/tree/main/quote",post:"",url:"https://sho-workai-lab.github.io/quote/",devices:"スマホ・PC"},
  {id:2,title:"図面から製品仕様を確認",name:"SpecLens",cat:"資料確認",text:"図面の型番をタップするか、カーソルを合わせると仕様を表示。電圧や寸法を選ぶと、仕様書の該当箇所まで移動します。",tags:"PDF 設計図 型式",pic:"spec.svg",repo:"sho-workai/speclens",post:"2138131878263873879",url:"https://sho-workai.github.io/speclens/",devices:"スマホ・PC"},
  {id:1,title:"PC貸出の申請と進捗管理",name:"DeskFlow",cat:"申請・承認",text:"貸出申請から上長の承認、PCの準備、引き渡しまでをひとつの画面で確認。サンプル入力で各担当者の操作も試せます。",tags:"パソコン 貸し出し レンタル",pic:"desk.svg",repo:"sho-workai/deskflow",post:"2137808676631216406",url:"https://sho-workai.github.io/deskflow/",devices:"スマホ・PC"}
 ]
@@ -10,7 +11,7 @@ function render(){
  for(const b of $("#tabs").children)b.setAttribute("aria-pressed",b.dataset.cat===cat)
  for(const a of rows){
  const card=document.createElement("article")
- card.innerHTML=(a.pic?'<img alt="" src="'+a.pic+'">':'<div class="fallback">'+a.name+'</div>')+'<div class="body"><div class="meta"><b>#'+String(a.id).padStart(3,"0")+'</b> '+a.name+'<span>'+a.devices+'</span></div><h2>'+a.title+'</h2><p>'+a.text+'</p><div class="actions"><a class="btn" href="'+a.url+'">アプリを試す ↗</a><a href="https://x.com/sho_workai/status/'+a.post+'">Xで動画を見る</a><a href="https://github.com/'+a.repo+'">コード ↗</a></div></div>'
+ card.innerHTML=(a.pic?'<img alt="" src="'+a.pic+'">':'<div class="fallback">'+a.name+'</div>')+'<div class="body"><div class="meta"><b>#'+String(a.id).padStart(3,"0")+'</b> '+a.name+'<span>'+a.devices+'</span></div><h2>'+a.title+'</h2><p>'+a.text+'</p><div class="actions"><a class="btn" href="'+a.url+'">アプリを試す ↗</a>'+(a.post?'<a href="https://x.com/sho_workai/status/'+a.post+'">Xで動画を見る</a>':'')+'<a href="https://github.com/'+a.repo+'">コード ↗</a></div></div>'
  $("#list").append(card)
  }
 }
